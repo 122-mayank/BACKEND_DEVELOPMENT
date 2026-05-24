@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style> 
+       *{ margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, #667eea, #764ba2); overflow: hidden; } /* Background Animation */ 
+        body::before { content: ""; position: absolute; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 10%, transparent 10%); background-size: 50px 50px; animation: moveBg 10s linear infinite; } 
+        @keyframes moveBg { 0% { transform: translate(0,0); } 100% { transform: translate(-50px, -50px); } }
+         .dashboard { position: relative; padding: 40px; width: 400px; text-align: center; border-radius: 20px; backdrop-filter: blur(15px); background: rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px rgba(0,0,0,0.3); animation: fadeIn 1.5s ease; } 
+         @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } } h1 { color: white; font-size: 28px; margin-bottom: 10px; } p { color: #ddd; margin-bottom: 25px; } .btn { padding: 12px 25px; border: none; border-radius: 25px; background: #fff; color: #764ba2; font-weight: bold; cursor: pointer; transition: all 0.3s ease; } 
+         .btn:hover { transform: scale(1.1); background: #764ba2; color: white; } /* Floating circles animation */ 
+         .circle { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.1); animation: float 6s infinite ease-in-out; }
+          .circle:nth-child(1) { width: 80px; height: 80px; top: -20px; left: -20px; } .circle:nth-child(2) { width: 50px; height: 50px; bottom: -20px; right: -10px; animation-delay: 2s; } 
+          @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } } 
+        </style>
+</head>
+<body>
+   <div class="dashboard">
+     <div class="circle">
+        
+     </div> <div class="circle"></div> <h1>Welcome 👋</h1> <p>You have successfully logged in!</p> <button class="btn">Explore Dashboard</button> </div>
+</body>
+</html>

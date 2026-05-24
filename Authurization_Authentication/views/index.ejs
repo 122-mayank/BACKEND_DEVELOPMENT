@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            width: 320px;
+            transition: 0.3s;
+        }
+
+        .container:hover {
+            transform: scale(1.03);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        p {
+            margin-bottom: 25px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .register {
+            background: #667eea;
+            color: white;
+        }
+
+        .login {
+            background: #764ba2;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+     <% if (isLoggedIn) { %>
+    <h1>You are logged in !!</h1>
+     <% } else { %>
+    <h1>You are not logged in !!</h1>
+      <% } %>
+
+        <h1>Welcome 👋</h1>
+        <p>Start your journey with secure authentication</p>
+
+        <a href="/register" class="btn register">Create Account</a>
+        <a href="/login" class="btn login">Login</a>
+
+        <div class="footer">
+            <p>Secure • Fast • Reliable</p>
+        </div>
+    </div>
+
+</body>
+</html>

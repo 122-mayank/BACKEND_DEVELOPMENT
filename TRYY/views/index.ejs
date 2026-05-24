@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        /* Focus effect */
+        input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.5);
+        }
+
+        /* Valid input */
+        input:valid {
+            border-color: green;
+        }
+
+        /* Invalid input */
+        input:invalid {
+            border-color: red;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <form action="/submit-form" method="POST" class="container">
+        
+        <h2>Login</h2>
+
+        <label for="name_val">NAME</label>
+        <input type="text" name="name" id="name_val">
+
+        <label for="email">EMAIL</label>
+        <input type="email" name="email" id="email" required>
+
+        <label for="password">PASSWORD</label>
+        <input type="password" name="password" id="password" minlength="6" required>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+</body>
+</html>
