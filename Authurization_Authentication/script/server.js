@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import connectDB from "./config/db.js";
 
 import dotenv from "dotenv";
+import { verifyAuthentication } from "../middlewares/verify-auth-middleware.js";
 
 dotenv.config();
 
@@ -17,7 +18,10 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url); 
 const __dirname = path.dirname(__filename);
 
+
 app.use(cookieParser());
+
+app.use(verifyAuthentication);
 
 await connectDB();
 

@@ -7,7 +7,6 @@ export const getUserByEmail = async(email) => {
     return await Users.findOne({email});
 };
 
-
 export const createUser = async({fullname , email , hashedPassword }) =>{
 
     return await Users.create({
@@ -32,4 +31,10 @@ export const generateToken = ({id ,name , email})=>{
     return jwt.sign({id ,name , email} , process.env.JWT_SECRET,{
         expiresIn:"30d"
     });
+}
+
+
+//verify JWTToken
+export const verifyJWTToken = (token )=>{
+     return jwt.verify(token , process.env.JWT_SECRET);
 }
